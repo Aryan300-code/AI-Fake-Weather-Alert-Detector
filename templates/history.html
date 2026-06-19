@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Scan History</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+
+<style>
+
+body{
+    background:#090d16;
+    color:white;
+    font-family:Arial;
+}
+
+
+nav{
+
+    background:#0284c7;
+    padding:15px;
+    text-align:center;
+    border-radius:10px;
+
+}
+
+
+nav a{
+
+    color:white;
+    text-decoration:none;
+    margin:20px;
+    font-weight:bold;
+
+}
+
+
+.container{
+
+    width:90%;
+    margin:auto;
+
+}
+
+
+h1{
+
+    text-align:center;
+    margin:30px;
+
+}
+
+
+
+/* TABLE */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:white;
+
+    color:black;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+}
+
+
+
+th{
+
+    background:#0284c7;
+
+    color:white;
+
+    padding:15px;
+
+}
+
+
+
+td{
+
+    padding:12px;
+
+    border-bottom:1px solid #ccc;
+
+    color:black;
+
+    background:white;
+
+}
+
+
+
+tr:hover td{
+
+    background:#e0f2fe;
+
+}
+
+
+
+
+.no-data{
+
+    text-align:center;
+
+    margin-top:40px;
+
+    color:#94a3b8;
+
+    font-size:20px;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<nav>
+
+<a href="/">🏠 Home</a>
+
+<a href="/history">📜 History</a>
+
+<a href="/dashboard">📊 Dashboard</a>
+
+</nav>
+
+
+
+
+
+<div class="container">
+
+
+<h1>📜 Scan History</h1>
+
+
+
+
+{% if scans %}
+
+
+
+<table>
+
+
+<tr>
+
+<th>City</th>
+
+<th>Weather Alert</th>
+
+<th>Result</th>
+
+<th>Confidence</th>
+
+<th>Date</th>
+
+</tr>
+
+
+
+
+
+{% for scan in scans %}
+
+
+<tr>
+
+
+<td>{{ scan[0] }}</td>
+
+
+<td>{{ scan[1] }}</td>
+
+
+<td>{{ scan[2] }}</td>
+
+
+<td>{{ scan[3] }}%</td>
+
+
+<td>{{ scan[4] }}</td>
+
+
+
+</tr>
+
+
+
+{% endfor %}
+
+
+
+
+</table>
+
+
+
+{% else %}
+
+
+<div class="no-data">
+
+No Scan History Available
+
+</div>
+
+
+{% endif %}
+
+
+
+
+</div>
+
+
+
+
+</body>
+
+</html>

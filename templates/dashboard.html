@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Weather Alert Dashboard</title>
+
+    <style>
+
+        body{
+            background:#090d16;
+            color:white;
+            font-family:Arial, sans-serif;
+            margin:0;
+            padding:20px;
+        }
+
+        .navbar{
+            background:#1e293b;
+            padding:15px;
+            border-radius:10px;
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .navbar a{
+            color:white;
+            text-decoration:none;
+            margin:15px;
+            font-weight:bold;
+        }
+
+        h1{
+            text-align:center;
+            color:white;
+        }
+
+        .stats{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            flex-wrap:wrap;
+            margin-top:30px;
+        }
+
+        .card{
+            background:#1e293b;
+            width:220px;
+            padding:20px;
+            border-radius:10px;
+            text-align:center;
+        }
+
+        .card h2{
+            color:#38bdf8;
+            font-size:40px;
+            margin:0;
+        }
+
+        .card p{
+            color:white;
+            font-size:18px;
+        }
+
+        .chart-container{
+            margin-top:40px;
+            text-align:center;
+        }
+
+        .chart-container img{
+            width:500px;
+            max-width:100%;
+            border-radius:10px;
+            background:white;
+            padding:10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a href="/">🏠 Home</a>
+        <a href="/history">📜 Scan History</a>
+        <a href="/dashboard">📊 Dashboard</a>
+    </div>
+
+    <h1>Machine Learning Based Weather Alert Verification System</h1>
+
+    <div class="stats">
+
+        <div class="card">
+            <h2>{{ total }}</h2>
+            <p>Total Scans</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ real }}</h2>
+            <p>Real Alerts</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ fake }}</h2>
+            <p>Fake Alerts</p>
+        </div>
+
+    </div>
+
+    <div class="chart-container">
+
+        <h2>Weather Alert Statistics</h2>
+
+        <img src="/static/chart.png" alt="Pie Chart">
+
+    </div>
+
+</body>
+</html>
